@@ -477,6 +477,20 @@ footer a:hover{color:var(--accent)}
   .lu-hint{display:none;}
 }
 </style>
+
+<style id="uq-crystal-css">
+.uq-ba{margin:0 0 clamp(26px,4vw,44px)}
+.uq-ba__wrap{position:relative;aspect-ratio:16/9;max-height:62vh;overflow:hidden;border-radius:18px;border:1px solid var(--line,#A2C7E8);--x:50%}
+.uq-ba__wrap img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.uq-ba__dirty{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--x)) 0 0);will-change:clip-path}
+.uq-ba__dirty img{filter:grayscale(.85) brightness(.68) contrast(.92) sepia(.28) blur(1.5px)}
+.uq-ba__handle{position:absolute;top:0;bottom:0;left:var(--x);width:2px;background:#fff;box-shadow:0 0 0 1px rgba(13,42,76,.25);transform:translateX(-1px)}
+.uq-ba__handle::after{content:"";position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:rgba(255,255,255,.92);box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.uq-ba__tag{position:absolute;top:14px;z-index:2;font-family:var(--sans,sans-serif);font-size:10px;letter-spacing:.18em;text-transform:uppercase;padding:6px 10px;border-radius:999px;background:rgba(13,42,76,.72);color:#fff}
+.uq-ba__tag--d{left:14px}
+.uq-ba__tag--c{right:14px}
+.uq-ba__range{width:100%;margin-top:10px;accent-color:var(--accent,#24457F)}
+</style>
 </head>
 <body>
 
@@ -658,7 +672,18 @@ footer a:hover{color:var(--accent)}
       <h2>Как это выглядит</h2>
       <p>Реальные снимки уборки: кухня, окна, мебель, после ремонта.</p>
     </div>
-    <div class="works-grid">
+    
+    <div class="uq-ba">
+      <div class="uq-ba__wrap">
+        <img src="img/sofa.jpg" alt="Диван после химчистки">
+        <div class="uq-ba__dirty"><img src="img/sofa.jpg" alt=""></div>
+        <div class="uq-ba__handle" aria-hidden="true"></div>
+        <span class="uq-ba__tag uq-ba__tag--d">До</span>
+        <span class="uq-ba__tag uq-ba__tag--c">После</span>
+      </div>
+      <input class="uq-ba__range" type="range" min="0" max="100" value="50" aria-label="Сравнить до и после">
+    </div>
+<div class="works-grid">
       <figure class="work reveal-photo"><img src="img/service1.jpg" alt="Кухня после уборки" width="1200" height="900" loading="lazy"><figcaption>Кухня</figcaption></figure>
       <figure class="work reveal-photo"><img src="img/service2.jpg" alt="Мытьё окон и панорамного остекления" width="1200" height="900" loading="lazy"><figcaption>Окна</figcaption></figure>
       <figure class="work reveal-photo"><img src="img/sofa.jpg" alt="Химчистка дивана" width="1100" height="1100" loading="lazy"><figcaption>Мебель</figcaption></figure>
@@ -992,6 +1017,19 @@ footer a:hover{color:var(--accent)}
   window.addEventListener('scroll', function(){ window.requestAnimationFrame(onProg); }, { passive: true });
   window.addEventListener('resize', onProg);
   onProg();
+})();
+</script>
+
+<script id="uq-crystal-js">
+(function(){
+  var wrap = document.querySelector('.uq-ba__wrap');
+  if (!wrap) return;
+  var range = document.querySelector('.uq-ba__range');
+  function set(v){ wrap.style.setProperty('--x', v + '%'); }
+  if (range){
+    range.addEventListener('input', function(){ set(range.value); });
+    set(range.value);
+  }
 })();
 </script>
 </body>
